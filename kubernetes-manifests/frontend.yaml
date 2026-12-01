@@ -51,7 +51,7 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: true
-          image: local-build.cav-test.com/ci-cd-testing/frontend:72
+          image: local-build.cav-test.com/ci-cd-testing/frontend:73
           ports:
           - containerPort: 8080
           volumeMounts:
