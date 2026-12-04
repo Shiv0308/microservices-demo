@@ -133,11 +133,11 @@ frontend:
       labelValue: ingressgateway
   resources:
     requests:
-      cpu: 100m
-      memory: 64Mi
+      cpu: 500m
+      memory: 320Mi
     limits:
-      cpu: 200m
-      memory: 128Mi
+      cpu: 1m
+      memory: 1Gi
 
 loadGenerator:
   create: true
