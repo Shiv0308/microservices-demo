@@ -70,7 +70,7 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: true
-          image: "cloud-build.cav-test.com/boutique:7"
+          image: "local-build.cav-test.com/ci-cd-testing/frontend:7"
           ports:
           - containerPort: 8080
           readinessProbe:
