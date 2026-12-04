@@ -73,6 +73,12 @@ spec:
           image: "local-build.cav-test.com/ci-cd-testing/frontend:7"
           ports:
           - containerPort: 8080
+          startupProbe:
+            httpGet:
+              path: "/_healthz"
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 24     # up to 2 minutes to boot
           readinessProbe:
             initialDelaySeconds: 10
             httpGet:
