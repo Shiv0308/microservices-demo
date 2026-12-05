@@ -73,6 +73,9 @@ spec:
           image: "local-build.cav-test.com/ci-cd-testing/frontend:8"
           ports:
           - containerPort: 8080
+          volumeMounts:
+          - name: tmp
+            mountPath: /tmp
           startupProbe:
             httpGet:
               path: "/_healthz"
