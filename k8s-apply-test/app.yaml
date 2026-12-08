@@ -1,0 +1,63 @@
+# Test manifest for the Cavisson "Kubernetes Apply" step.
+# The step's Namespace must be: kapply-test. IMAGE is replaced with the step's "Artifact / version".
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kapply-test
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kapply-web
+data:
+  index.html: |
+    <h1>Kubernetes Apply test</h1>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kapply-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kapply-web
+  template:
+    metadata:
+      labels:
+        app: kapply-web
+    spec:
+      containers:
+        - name: web
+          image: ${IMAGE}
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - name: page
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: page
+          configMap:
+            name: kapply-web
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kapply-web
+spec:
+  selector:
+    app: kapply-web
+  ports:
+    - port: 80
+      targetPort: 80
