@@ -1,3 +1,0 @@
-images:
-  repository: "{{Value.dockerImage}}"
-  tag: "{{Value.dockerImageTag}}"
