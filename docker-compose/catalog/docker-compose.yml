@@ -1,0 +1,34 @@
+# Online Boutique: catalog
+services:
+  productcatalogservice:
+    image: us-central1-docker.pkg.dev/google-samples/microservices-demo/productcatalogservice:v0.10.5
+    restart: unless-stopped
+    environment:
+      PORT: "3550"
+      DISABLE_PROFILER: "1"
+
+  recommendationservice:
+    image: us-central1-docker.pkg.dev/google-samples/microservices-demo/recommendationservice:v0.10.5
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      DISABLE_PROFILER: "1"
+      PRODUCT_CATALOG_SERVICE_ADDR: "productcatalogservice:3550"
+
+  adservice:
+    image: us-central1-docker.pkg.dev/google-samples/microservices-demo/adservice:v0.10.5
+    restart: unless-stopped
+    environment:
+      PORT: "9555"
+
+  currencyservice:
+    image: us-central1-docker.pkg.dev/google-samples/microservices-demo/currencyservice:v0.10.5
+    restart: unless-stopped
+    environment:
+      PORT: "7000"
+      DISABLE_PROFILER: "1"
+
+networks:
+  default:
+    # one network for all the parts, so that services find each other by name
+    name: boutique
