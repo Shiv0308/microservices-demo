@@ -173,7 +173,7 @@ spec:
     app: {{ .Values.frontend.name }}
   ports:
   - name: http
-    port: 80
+    port: {{ .Values.frontend.externalPort }}
     targetPort: 8080
 {{- end }}
 {{- if .Values.networkPolicies.create }}
