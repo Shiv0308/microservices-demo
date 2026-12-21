@@ -1,0 +1,6 @@
+apiVersion: v2
+name: onlineboutique-checkoutservice
+description: Online Boutique checkoutservice
+type: application
+version: 0.1.0
+appVersion: "v0.10.5"
