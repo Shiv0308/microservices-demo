@@ -70,7 +70,7 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: true
-          image: "10.10.70.136:8087/cicd-boutique-testing/frontend:3"
+          image: "local-build.cav-test.com/ci-cd-testing/frontend:15"
           ports:
           - containerPort: 8080
           volumeMounts:
